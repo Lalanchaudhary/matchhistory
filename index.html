@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cricket Match History</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Cricket Match History home">
+        <span class="brand-mark"></span>
+        <span>Match History</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#matches">Matches</a>
+        <a href="#records">Records</a>
+        <a href="#timeline">Timeline</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-art" aria-hidden="true">
+          <div class="pitch"></div>
+          <div class="crease crease-top"></div>
+          <div class="crease crease-bottom"></div>
+          <div class="ball-trail"></div>
+          <div class="ball"></div>
+        </div>
+        <div class="hero-content">
+          <p class="eyebrow">Cricket archive</p>
+          <h1 id="page-title">Cricket Match History</h1>
+          <p>
+            Browse memorable ODI, T20, and Test matches with winners, margins,
+            venues, player awards, and quick records.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#matches">View matches</a>
+            <a class="button secondary" href="#records">See records</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-band" id="records" aria-label="Archive records">
+        <article>
+          <span id="totalMatches">0</span>
+          <p>Matches</p>
+        </article>
+        <article>
+          <span id="totalTeams">0</span>
+          <p>Teams</p>
+        </article>
+        <article>
+          <span id="biggestWin">-</span>
+          <p>Biggest win</p>
+        </article>
+        <article>
+          <span id="topVenue">-</span>
+          <p>Top venue</p>
+        </article>
+      </section>
+
+      <section class="control-section" id="matches" aria-labelledby="matches-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Archive explorer</p>
+            <h2 id="matches-title">Match Results</h2>
+          </div>
+          <p id="resultCount" class="result-count">Showing all matches</p>
+        </div>
+
+        <div class="controls" aria-label="Match filters">
+          <label>
+            Search
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Team, venue, player..."
+              autocomplete="off"
+            />
+          </label>
+          <label>
+            Format
+            <select id="formatFilter">
+              <option value="all">All formats</option>
+              <option value="Test">Test</option>
+              <option value="ODI">ODI</option>
+              <option value="T20I">T20I</option>
+            </select>
+          </label>
+          <label>
+            Team
+            <select id="teamFilter">
+              <option value="all">All teams</option>
+            </select>
+          </label>
+          <button id="resetFilters" type="button">Reset</button>
+        </div>
+
+        <div class="match-grid" id="matchGrid" aria-live="polite"></div>
+      </section>
+
+      <section class="timeline-section" id="timeline" aria-labelledby="timeline-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Year by year</p>
+            <h2 id="timeline-title">Historical Timeline</h2>
+          </div>
+        </div>
+        <div class="timeline" id="timelineList"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Static cricket history website. Edit <strong>script.js</strong> to add your own matches.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
