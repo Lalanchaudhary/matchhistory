@@ -276,3 +276,19 @@ renderTeamOptions();
 renderStats();
 renderTimeline();
 renderMatches();
+
+const whatsappPopup = document.querySelector("#whatsappPopup");
+const popupClose = document.querySelector("#popupClose");
+
+function openWhatsappPopup() {
+  whatsappPopup.classList.add("visible");
+}
+
+function closeWhatsappPopup() {
+  whatsappPopup.classList.remove("visible");
+}
+
+popupClose.addEventListener("click", closeWhatsappPopup);
+window.addEventListener("load", () => {
+  window.setTimeout(openWhatsappPopup, 900);
+});
